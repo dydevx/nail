@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preisliste Nail Studio</title>
+  <style>
+    :root {
+      --ink: #415962;
+      --muted: #5e6263;
+      --line: rgba(65, 89, 98, 0.46);
+      --accent: #b0d8e8;
+      --paper: #ffffff;
+      --wash: #e5f6fc;
+      --soft-border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 16%, rgba(176, 216, 232, 0.36), transparent 25%),
+        radial-gradient(circle at 86% 10%, rgba(229, 246, 252, 0.78), transparent 28%),
+        linear-gradient(135deg, #f7fbfc, #e5f6fc 48%, #ffffff);
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .menu {
+      position: relative;
+      width: min(1120px, 100%);
+      min-height: 760px;
+      padding: 34px 44px 42px;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(229, 231, 235, 1) calc(50% - 1px), rgba(229, 231, 235, 1) calc(50% + 1px), transparent calc(50% + 1px)),
+        radial-gradient(circle at 17% 14%, rgba(176, 216, 232, 0.26), transparent 16%),
+        radial-gradient(circle at 74% 12%, rgba(229, 246, 252, 0.74), transparent 28%),
+        radial-gradient(circle at 9% 89%, rgba(192, 224, 225, 0.32), transparent 22%),
+        var(--paper);
+      border: 1px solid var(--soft-border);
+      box-shadow: 0 24px 70px rgba(65, 89, 98, 0.18);
+      overflow: hidden;
+    }
+
+    .menu::before,
+    .menu::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.52;
+      background-repeat: no-repeat;
+      background-size: contain;
+      filter: saturate(0.9);
+    }
+
+    .menu::before {
+      left: -42px;
+      bottom: -22px;
+      width: 310px;
+      height: 310px;
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b0d8e8' stroke-width='1.35'%3E%3Cpath d='M90 230c-42-22-44-70-7-96 43-30 104 5 94 55-9 48-68 72-110 43-35-24-29-72 6-89 36-18 80 8 75 48-5 41-59 58-91 31-24-20-17-57 12-70 28-13 61 8 56 39-5 28-44 39-64 18-15-17-7-43 14-51 20-7 42 8 37 30'/%3E%3Cpath d='M168 202c42 18 78 52 106 100M45 160c-25-16-39-38-42-66M116 137C99 83 107 42 142 8M168 155c36-36 78-55 126-56'/%3E%3Cpath d='M236 76c14-29 45-42 74-29-9 33-41 51-74 29ZM29 111c-28-13-36-45-20-72 31 12 44 46 20 72ZM137 50c-4-34 17-59 49-64 10 33-7 65-49 64Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .menu::after {
+      right: 38px;
+      top: -30px;
+      width: 300px;
+      height: 260px;
+      opacity: 0.38;
+      background-image: url("data:image/svg+xml,%3Csvg width='300' height='260' viewBox='0 0 300 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b0d8e8' stroke-width='1.25'%3E%3Cpath d='M95 86c-18-43 17-84 59-76 43 8 58 62 24 91-32 28-89 13-97-31-6-34 25-63 59-52 31 10 41 52 16 73-22 18-61 8-68-22-5-23 17-42 40-33 18 7 24 32 9 45'/%3E%3Cpath d='M164 104c24 29 55 48 95 55M117 101c-30 19-57 43-80 73M127 19C101-8 67-13 28 6M187 33c31-18 64-22 99-12'/%3E%3Cpath d='M247 153c24-21 57-20 79 1-21 27-57 32-79-1ZM44 167c-32-3-53-27-52-59 34-1 61 24 52 59ZM36 9c-23-23-22-55-1-78 26 22 30 58 1 78Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 4px;
+      text-align: center;
+      font-size: clamp(32px, 4vw, 46px);
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: #415962;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 21px);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .extra-gallery {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .extra-gallery img {
+      width: 100%;
+      height: 118px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--soft-border);
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(65, 89, 98, 0.12);
+    }
+
+    .extra-gallery img:first-child {
+      object-position: center 38%;
+    }
+
+    .columns {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+    }
+
+    .price-head {
+      display: grid;
+      grid-template-columns: minmax(0, auto) 1fr 78px 78px;
+      align-items: end;
+      gap: 7px;
+      margin: 0 0 6px;
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    .price-head strong {
+      grid-column: 1 / 3;
+      font-size: 21px;
+    }
+
+    .price-head span {
+      text-align: right;
+    }
+
+    section {
+      margin: 0 0 16px;
+    }
+
+    h2 {
+      margin: 17px 0 8px;
+      font-size: 20px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: #415962;
+      font-weight: 800;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+      gap: 7px;
+      min-height: 31px;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .item > span:first-child {
+      min-width: 0;
+    }
+
+    .left .item.two-prices {
+      grid-template-columns: auto 1fr 78px 78px;
+    }
+
+    .dash::before {
+      content: "- ";
+    }
+
+    .dots {
+      border-bottom: 2px dotted var(--line);
+      transform: translateY(-4px);
+      min-width: 28px;
+    }
+
+    .price,
+    .price-new,
+    .price-old {
+      white-space: nowrap;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+      margin: -2px 0 9px 14px;
+    }
+
+    .plain {
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 4px 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .lash-section {
+      position: relative;
+      min-height: 278px;
+      padding-right: 238px;
+    }
+
+    .lash-gallery {
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: 218px;
+    }
+
+    .lash-gallery img {
+      width: 100%;
+      height: 230px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--soft-border);
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(65, 89, 98, 0.12);
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 12px;
+      }
+
+      .menu {
+        padding: 24px 18px 30px;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(176, 216, 232, 0.28), transparent 16%),
+          radial-gradient(circle at 78% 3%, rgba(229, 246, 252, 0.78), transparent 22%),
+          var(--paper);
+      }
+
+      .columns {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .subtitle {
+        margin-bottom: 18px;
+        font-size: 16px;
+      }
+
+      .extra-gallery {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .extra-gallery img {
+        height: 150px;
+      }
+
+      .left .item.two-prices {
+        grid-template-columns: minmax(0, 1fr) 26px 52px 52px;
+      }
+
+      .price-head {
+        grid-template-columns: minmax(0, auto) 1fr 52px 52px;
+      }
+
+      .item {
+        grid-template-columns: minmax(0, auto) 1fr auto;
+        column-gap: 6px;
+      }
+
+      .item,
+      .note,
+      .plain {
+        font-size: 16px;
+      }
+
+      .lash-section {
+        min-height: 0;
+        padding-right: 0;
+      }
+
+      .lash-gallery {
+        position: static;
+        width: 100%;
+        margin: 10px 0 12px;
+      }
+
+      .lash-gallery img {
+        height: 180px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .menu::before,
+      .menu::after {
+        opacity: 0.25;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="menu" aria-label="Preisliste">
+    <h1>Preisliste</h1>
+    <p class="subtitle">UV-Gel &amp; Pulver Acryl + Wimpernverlängerung</p>
+
+    <div class="columns">
+      <div class="left">
+        <div class="price-head">
+          <strong>Acryl oder Gel.</strong>
+          <span>Neu</span>
+          <span>Auf</span>
+        </div>
+
+        <section>
+          <div class="item two-prices">
+            <span class="dash">Natur</span><span class="dots"></span>
+            <span class="price-new">40€</span>
+            <span class="price-old">35€</span>
+          </div>
+          <div class="item two-prices">
+            <span class="dash">Farbe oder mit Baby Boomer</span><span class="dots"></span>
+            <span class="price-new">45€</span><span class="price-old">40€</span>
+          </div>
+          <div class="item two-prices">
+            <span class="dash">French mit Farbe oder Glitzer</span><span class="dots"></span>
+            <span class="price-new">50€</span><span class="price-old">45€</span>
+          </div>
+          <div class="item two-prices">
+            <span class="dash">Baby Boomer Farbe oder Glitzer</span><span class="dots"></span>
+            <span class="price-new">50€</span><span class="price-old">45€</span>
+          </div>
+          <div class="item two-prices">
+            <span class="dash">Cat Eye</span><span class="dots"></span>
+            <span class="price-new">50€</span><span class="price-old">45€</span>
+          </div>
+          <div class="item two-prices">
+            <span class="dash">Chrome</span><span class="dots"></span>
+            <span class="price-new">55€</span><span class="price-old">50€</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Shellac</h2>
+          <div class="item"><span class="dash">Shellac für Hände (ohne Maniküre)</span><span class="dots"></span><span class="price">30€</span></div>
+          <div class="item"><span class="dash">Shellac für Füße (ohne Pediküre)</span><span class="dots"></span><span class="price">35€</span></div>
+          <div class="item"><span class="dash">Shellac mit Maniküre</span><span class="dots"></span><span class="price">40€</span></div>
+          <div class="item"><span class="dash">Shellac mit Pediküre</span><span class="dots"></span><span class="price">50€</span></div>
+          <div class="item"><span class="dash">Verlängerung Füße mit Acryl oder Gel</span><span class="dots"></span><span class="price">45€</span></div>
+          <p class="note">(ohne Pediküre)</p>
+        </section>
+
+        <section>
+          <h2>Extra :</h2>
+          <div class="item"><span class="dash">Lang oder Mega Lange</span><span class="dots"></span><span class="price">ab 5€ bis 15€</span></div>
+          <div class="item"><span class="dash">Reparatur pro Finger</span><span class="dots"></span><span class="price">ab 3€</span></div>
+          <div class="item"><span class="dash">Pulver/ UV Gel ablösen</span><span class="dots"></span><span class="price">15€</span></div>
+          <div class="item"><span class="dash">Shellac ablösen</span><span class="dots"></span><span class="price">10€</span></div>
+          <div class="item"><span class="dash">Ablösen dann mit neuer verlängerung</span><span class="dots"></span><span class="price">10€</span></div>
+          <div class="item"><span class="dash">Kürzen, Feilen</span><span class="dots"></span><span class="price">5€</span></div>
+          <div class="item"><span class="dash">Design pro Finger</span><span class="dots"></span><span class="price">ab 3€</span></div>
+          <div class="item"><span class="dash">Strasssteine</span><span class="dots"></span><span class="price">ab 0,5€</span></div>
+          <div class="extra-gallery" aria-label="Nageldesign Bilder">
+            <img src="1.jpg" alt="Braunes Nageldesign mit Blattmuster" loading="lazy">
+            <img src="2.jpg" alt="Helles French Nageldesign" loading="lazy">
+            <img src="3.jpg" alt="Glitzer Nageldesign mit Schleife" loading="lazy">
+          </div>
+        </section>
+      </div>
+
+      <div class="right">
+        <section>
+          <div class="item"><span class="dash">Farbewechseln</span><span class="dots"></span><span class="price">20€</span></div>
+          <div class="item"><span class="dash">Mehr Farbe pro Finger</span><span class="dots"></span><span class="price">3€</span></div>
+        </section>
+
+        <section>
+          <h2>Maniküre und Pediküre</h2>
+          <div class="item"><span class="dash">Maniküre</span><span class="dots"></span><span class="price">15€</span></div>
+          <p class="note">(Handbad, Nägel kürzen und feilen, <span class="muted">Sanftes Entfernen</span> der Nagelhaut)</p>
+
+          <div class="item"><span class="dash">Pediküre</span><span class="dots"></span><span class="price">35€</span></div>
+          <p class="note">(Fußbad, Nägel kürzen und feilen, Sanftes Entfernen der Nagelhaut, Peeling massage)</p>
+
+          <div class="item"><span class="dash">Pediküre und Verlängerung mit Farbe</span><span class="dots"></span><span class="price">60€</span></div>
+          <div class="item"><span class="dash">Mit lackieren</span><span class="dots"></span><span class="price">10€</span></div>
+        </section>
+
+        <section class="lash-section">
+          <h2>Wimpernverlängerung</h2>
+          <div class="lash-gallery" aria-label="Wimpern Bilder">
+            <img src="4.jpg" alt="Wimpernverlängerung Behandlung" loading="lazy">
+          </div>
+          <p class="plain">Neu Classic : 90€</p>
+          <p class="plain">Neu Volumen : 100€</p>
+          <p class="plain">Neu Megavolumen : 120€</p>
+          <p class="plain">Wimpern Auffüllen</p>
+          <p class="plain">1 Woche : 40€</p>
+          <p class="plain">2 Wochen : 50€</p>
+          <p class="plain">3 Wochen : 60€</p>
+          <p class="plain">4 Wochen : 70€</p>
+
+          <div class="item"><span>Wimpernlifting</span><span class="dots"></span><span class="price">45€</span></div>
+          <div class="item"><span>Augenbrauenzupfen</span><span class="dots"></span><span class="price">10€</span></div>
+          <div class="item"><span>Wimpern Färben</span><span class="dots"></span><span class="price">15€</span></div>
+          <div class="item"><span>Augenbrauen Färben</span><span class="dots"></span><span class="price">15€</span></div>
+          <div class="item"><span>Wimpern und Augenbrauen Färben</span><span class="dots"></span><span class="price">25€</span></div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>
